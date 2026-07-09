@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habit Log</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- エラーバナー -->
+  <div id="error-banner" class="error-banner" hidden role="alert"></div>
+
+  <!-- 今日タブ -->
+  <section id="tab-today" class="tab-panel" aria-label="今日">
+    <header class="app-header">
+      <h1 class="app-title">今日</h1>
+      <p id="today-date" class="today-date"></p>
+    </header>
+    <div id="today-body"></div>
+  </section>
+
+  <!-- 統計タブ -->
+  <section id="tab-stats" class="tab-panel" aria-label="統計" hidden>
+    <header class="app-header">
+      <h1 class="app-title">統計</h1>
+    </header>
+    <div id="stats-chips" class="chips-row"></div>
+    <div id="stats-body"></div>
+  </section>
+
+  <!-- 習慣タブ -->
+  <section id="tab-habits" class="tab-panel" aria-label="習慣" hidden>
+    <header class="app-header">
+      <h1 class="app-title">習慣</h1>
+      <button id="add-habit-btn" class="btn btn-primary">＋ 追加</button>
+    </header>
+    <div id="habits-body"></div>
+  </section>
+
+  <!-- 設定タブ -->
+  <section id="tab-settings" class="tab-panel" aria-label="設定" hidden>
+    <header class="app-header">
+      <h1 class="app-title">設定</h1>
+    </header>
+    <div id="settings-body"></div>
+  </section>
+
+  <!-- 下部タブナビ -->
+  <nav id="tabbar" class="tabbar" aria-label="メインナビ">
+    <button class="tabbar-btn is-active" data-tab="today">
+      <span class="tabbar-icon">📅</span><span class="tabbar-label">今日</span>
+    </button>
+    <button class="tabbar-btn" data-tab="stats">
+      <span class="tabbar-icon">📊</span><span class="tabbar-label">統計</span>
+    </button>
+    <button class="tabbar-btn" data-tab="habits">
+      <span class="tabbar-icon">📝</span><span class="tabbar-label">習慣</span>
+    </button>
+    <button class="tabbar-btn" data-tab="settings">
+      <span class="tabbar-icon">⚙️</span><span class="tabbar-label">設定</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 習慣 追加/編集モーダル -->
+<div id="modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title" class="modal-title">習慣を追加</h2>
+    <label class="field-label" for="habit-name">名前</label>
+    <input id="habit-name" class="text-input" type="text" maxlength="30" placeholder="例: 筋トレ">
+    <p class="field-label">色</p>
+    <div id="color-swatches" class="swatches"></div>
+    <p class="field-label">実施曜日</p>
+    <div id="day-toggles" class="day-toggles"></div>
+    <p id="form-error" class="form-error" hidden></p>
+    <div class="modal-actions">
+      <button id="modal-cancel" class="btn">キャンセル</button>
+      <button id="modal-save" class="btn btn-primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<input id="import-file" type="file" accept="application/json,.json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
